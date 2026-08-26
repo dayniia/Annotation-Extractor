@@ -1,5 +1,7 @@
 # Annotation Extractor
 
+[![CI](https://github.com/dayniia/Annotation-Extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/dayniia/Annotation-Extractor/actions/workflows/ci.yml)
+
 I read most books in softcopy — PDFs, ebooks, DOCX — and I highlight heavily while I read. Different colors mean different things to me: yellow for key ideas, green for quotes I want to remember, pink for questions, cyan for definitions. The problem is that those highlights stay buried in the document. This tool was built to pull all of them out into one structured place, so I can review a book's worth of notes without reopening the file and scrolling through 300 pages to find what I marked.
 
 ---
