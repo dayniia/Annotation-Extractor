@@ -52,19 +52,24 @@ Then open `http://127.0.0.1:8000` in your browser.
 
 ## CLI Quick Start
 
-```bash
-# Extract and print Markdown to stdout
-extract my_notes.pdf
+Two ready-to-run sample files live in [`examples/`](examples/):
 
-# Export to Markdown + Anki flashcards
-extract my_notes.pdf --export md,anki --out ./output
+```bash
+# Print extracted highlights as Markdown to stdout
+extract examples/sample.pdf
+
+# Export to a Markdown file
+extract examples/sample.pdf --export md --out ./output
+
+# Try the DOCX extractor
+extract examples/sample.docx --export md --out ./output
 
 # Export with AI clustering (requires GEMINI_API_KEY)
 export GEMINI_API_KEY=your_key_here
-extract my_notes.pdf --export md --organize
+extract examples/sample.pdf --export md --organize
 
 # Dump raw JSON schema
-extract my_notes.docx --json
+extract examples/sample.docx --json
 ```
 
 ---
