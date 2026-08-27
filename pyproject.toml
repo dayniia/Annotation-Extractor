@@ -24,3 +24,9 @@ extract = "highlight_extractor.cli:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["highlight_extractor*"]
+
+[tool.ruff]
+exclude = ["scratch/", "output/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

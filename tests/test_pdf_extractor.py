@@ -86,7 +86,7 @@ class TestPdfExtractorScannedPage:
     def test_scanned_page_does_not_crash(self, sample_pdf, capsys):
         """Page 2 in sample.pdf has no text layer — should not raise, should warn."""
         result = extract(sample_pdf)
-        captured = capsys.readouterr()
+        capsys.readouterr()
         # Should still return results from page 1
         assert isinstance(result, list)
 

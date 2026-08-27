@@ -28,7 +28,6 @@ from pathlib import Path
 
 from highlight_extractor import extract, supported_extensions, highlights_to_json
 from highlight_extractor.exporters import export_markdown, export_anki, export_notion_md
-from highlight_extractor.dispatcher import supported_extensions
 
 
 EXPORT_MAP = {
