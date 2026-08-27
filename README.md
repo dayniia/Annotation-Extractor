@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/dayniia/Annotation-Extractor/actions/workflows/ci.yml/badge.svg)](https://github.com/dayniia/Annotation-Extractor/actions/workflows/ci.yml)
 
+**[Live Demo →](https://annotation-extractor.onrender.com/)**
+
 I read most books in softcopy — PDFs, ebooks, DOCX — and I highlight heavily while I read. Different colors mean different things to me: yellow for key ideas, green for quotes I want to remember, pink for questions, cyan for definitions. The problem is that those highlights stay buried in the document. This tool was built to pull all of them out into one structured place, so I can review a book's worth of notes without reopening the file and scrolling through 300 pages to find what I marked.
 
 ---
@@ -39,7 +41,9 @@ pip install -r requirements-api.txt
 
 ## Web UI (Recommended)
 
-Start the local API and frontend server:
+**Try it live:** [https://annotation-extractor.onrender.com/](https://annotation-extractor.onrender.com/)
+
+Or run locally:
 
 ```bash
 uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
