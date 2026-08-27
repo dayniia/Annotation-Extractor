@@ -118,6 +118,7 @@ For DOCX files, `color` is a color name string (e.g. `"yellow"`, `"cyan"`) and `
 ```
 .
 ├── api/                # FastAPI backend serving UI and endpoints
+├── examples/           # Ready-to-run sample PDF and DOCX files
 ├── frontend/           # Vanilla JS/CSS frontend interface
 ├── highlight_extractor/# Core Python library
 │   ├── __init__.py         # Public API
@@ -128,4 +129,20 @@ For DOCX files, `color` is a color name string (e.g. `"yellow"`, `"cyan"`) and `
 │   ├── exporters.py        # Exporters (MD, PDF, DOCX, Anki, Notion)
 │   ├── ai_organizer.py     # Gemini AI clustering (optional)
 │   └── cli.py              # Command-line interface
+└── tests/              # pytest suite (48 tests)
+    ├── fixtures/           # Auto-generated sample PDF and DOCX fixtures
+    ├── test_schema.py
+    ├── test_dispatcher.py
+    ├── test_pdf_extractor.py
+    └── test_docx_extractor.py
 ```
+
+---
+
+## Roadmap
+
+These are genuine known gaps tracked as open issues:
+
+- **[#1] OCR support for scanned PDFs** — pages with no text layer are currently skipped with a warning. Adding Tesseract/pytesseract integration would allow extracting highlights from image-only pages.
+- **[#2] DOCX comment threading** — threaded comment replies are not yet extracted. Only the top-level comment text and anchor text are captured.
+- **[#3] Legacy `.doc` format support** — the older binary Word format is not supported. Conversion via LibreOffice headless or a dedicated parser would be needed.
