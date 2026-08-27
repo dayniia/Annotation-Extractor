@@ -22,7 +22,8 @@ def _ensure_fixtures() -> None:
         return
     FIXTURES.mkdir(parents=True, exist_ok=True)
     gen = FIXTURES / "generate_fixtures.py"
-    import importlib.util, types
+    import importlib.util
+    import types
 
     spec = importlib.util.spec_from_file_location("generate_fixtures", gen)
     mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]

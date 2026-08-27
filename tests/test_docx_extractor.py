@@ -57,7 +57,7 @@ class TestDocxExtractorRunMerging:
             if "All models are wrong" in h.text and "but some are useful" in h.text
         ]
         assert len(merged) >= 1, (
-            f"Adjacent same-color runs were NOT merged. Green highlights found:\n"
+            "Adjacent same-color runs were NOT merged. Green highlights found:\n"
             + "\n".join(f"  {h.text!r}" for h in green_highlights)
         )
 

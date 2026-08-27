@@ -78,8 +78,8 @@ def make_docx():
 
     doc = Document()
 
-    # ── Heading ─────────────────────────────────────────────────────────────
-    h = doc.add_heading("Chapter 1: Mental Models", level=1)
+    # -- Heading ---------------------------------------------------------------
+    doc.add_heading("Chapter 1: Mental Models", level=1)
 
     # ── Para 1: single yellow highlight ─────────────────────────────────────
     p1 = doc.add_paragraph()
