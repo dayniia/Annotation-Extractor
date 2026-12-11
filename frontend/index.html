@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Annotation Extractor</title>
   <meta name="description" content="Extract and export highlight annotations from PDF and DOCX files — grouped by page, with color preserved." />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/style.css?v=12.1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖊️</text></svg>" />
 </head>
 <body>
@@ -79,6 +79,11 @@
           <span id="result-count" class="count-badge"></span>
         </div>
         <div class="toolbar-spacer"></div>
+        <label id="pdf-viewer-toggle-label" class="viewer-toggle hidden">
+          <span>PDF viewer</span>
+          <input id="pdf-viewer-toggle" type="checkbox" role="switch" aria-label="Show PDF viewer" checked />
+          <span class="viewer-toggle-track" aria-hidden="true"></span>
+        </label>
         <button id="btn-ai" class="btn-ai" type="button" title="Use Gemini to summarize the highlights">
           ✨ Summarize with AI
         </button>
@@ -133,8 +138,35 @@
         </div>
       </div>
 
-      <!-- Highlights list (rendered by JS) -->
-      <div id="highlights-container" aria-live="polite"></div>
+      <div id="pdf-workspace" class="pdf-workspace">
+        <section id="pdf-viewer-panel" class="pdf-viewer-panel" aria-label="PDF viewer">
+          <div class="pdf-viewer-toolbar">
+            <div class="pdf-page-controls">
+              <button id="pdf-prev-page" class="viewer-button" type="button" aria-label="Previous page">↑</button>
+              <span id="pdf-page-indicator">Page 1 of 1</span>
+              <button id="pdf-next-page" class="viewer-button" type="button" aria-label="Next page">↓</button>
+            </div>
+            <div class="pdf-page-controls">
+              <button id="pdf-zoom-out" class="viewer-button" type="button" aria-label="Zoom out">−</button>
+              <button id="pdf-zoom-in" class="viewer-button" type="button" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+          <div id="pdf-viewer" class="pdf-viewer" aria-label="PDF pages"></div>
+          <div class="pdf-add-toolbar">
+            <span id="pdf-selection-status" aria-live="polite">Select text in the PDF to add a highlight.</span>
+            <button id="btn-add-highlight" class="btn-add-highlight" type="button" disabled>＋ Add highlight</button>
+          </div>
+          <p class="pdf-original-note">Edits are included in exports; the original PDF is unchanged.</p>
+        </section>
+
+        <section class="highlights-panel" aria-label="Highlights">
+          <div class="highlights-panel-header">
+            <h3>Highlights</h3>
+            <span id="panel-result-count" class="count-badge"></span>
+          </div>
+          <div id="highlights-container" aria-live="polite"></div>
+        </section>
+      </div>
 
       <!-- AI Summary container (rendered by JS, hidden until generated) -->
       <div id="ai-summary-container" class="hidden">
@@ -153,6 +185,40 @@
   </main>
 </div>
 
-<script src="/static/app.js?v=11.3"></script>
+<dialog id="edit-highlight-dialog" class="edit-highlight-dialog">
+  <form id="edit-highlight-form">
+    <h2>Edit highlight</h2>
+    <label for="edit-highlight-text">Text</label>
+    <textarea id="edit-highlight-text" rows="4" required></textarea>
+    <label for="edit-highlight-color">Color</label>
+    <select id="edit-highlight-color">
+      <option value="yellow">Yellow</option>
+      <option value="green">Green</option>
+      <option value="cyan">Cyan</option>
+      <option value="turquoise">Turquoise</option>
+      <option value="pink">Pink</option>
+      <option value="red">Red</option>
+      <option value="dark_red">Dark red</option>
+      <option value="blue">Blue</option>
+      <option value="dark_blue">Dark blue</option>
+      <option value="teal">Teal</option>
+      <option value="violet">Violet</option>
+      <option value="dark_yellow">Orange</option>
+      <option value="gray_50">Gray</option>
+      <option value="gray_25">Light gray</option>
+      <option value="black">Black</option>
+      <option value="white">White</option>
+    </select>
+    <label for="edit-highlight-note">Note</label>
+    <textarea id="edit-highlight-note" rows="2"></textarea>
+    <div class="dialog-actions">
+      <button id="btn-cancel-edit" class="viewer-button" type="button">Cancel</button>
+      <button class="btn-add-highlight" type="submit">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="/static/app.js?v=12.1"></script>
 </body>
 </html>

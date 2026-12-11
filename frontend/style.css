@@ -368,6 +368,48 @@ body {
 
 .btn-new-file:hover { border-color: var(--border-focus); color: var(--text-primary); }
 
+.viewer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.viewer-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.viewer-toggle-track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d1d5db;
+  transition: background var(--transition);
+}
+
+.viewer-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--transition);
+}
+
+.viewer-toggle input:checked + .viewer-toggle-track { background: var(--accent); }
+.viewer-toggle input:checked + .viewer-toggle-track::after { transform: translateX(16px); }
+.viewer-toggle input:focus-visible + .viewer-toggle-track { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
 /* ── Export bar ────────────────────────────────────────────── */
 .export-bar {
   display: flex;
@@ -625,6 +667,170 @@ body {
   font-size: 0.875rem;
 }
 
+.pdf-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.pdf-workspace.no-pdf { display: block; }
+.pdf-workspace.no-pdf .pdf-viewer-panel { display: none; }
+.pdf-workspace.viewer-hidden { display: block; }
+.pdf-workspace.viewer-hidden .pdf-viewer-panel { display: none; }
+
+.pdf-viewer-panel,
+.highlights-panel {
+  min-width: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pdf-viewer-panel {
+  position: sticky;
+  top: 16px;
+}
+
+.pdf-viewer-toolbar,
+.pdf-add-toolbar,
+.highlights-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pdf-page-controls { display: flex; align-items: center; gap: 8px; }
+#pdf-page-indicator { font-size: 0.78rem; color: var(--text-secondary); white-space: nowrap; }
+.viewer-button {
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+.viewer-button:hover { border-color: var(--border-focus); color: var(--text-primary); }
+
+.pdf-viewer {
+  height: min(72vh, 820px);
+  min-height: 420px;
+  overflow: auto;
+  padding: 16px;
+  background: #e5e7eb;
+  overscroll-behavior: contain;
+}
+
+.pdf-page {
+  position: relative;
+  margin: 0 auto 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.pdf-page canvas { display: block; width: 100%; height: 100%; }
+.pdf-highlight-layer,
+.pdf-text-layer { position: absolute; inset: 0; overflow: hidden; }
+.pdf-highlight-layer { z-index: 1; pointer-events: none; }
+.pdf-text-layer { z-index: 2; line-height: 1; user-select: text; }
+.pdf-text-layer span {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0% 0%;
+  cursor: text;
+}
+.pdf-highlight-mark {
+  position: absolute;
+  border-radius: 2px;
+  opacity: 0.43;
+  mix-blend-mode: multiply;
+}
+.pdf-highlight-mark.active {
+  outline: 2px solid var(--accent);
+  opacity: 0.7;
+}
+
+.pdf-add-toolbar { border-top: 1px solid var(--border); border-bottom: 0; }
+#pdf-selection-status { color: var(--text-muted); font-size: 0.75rem; }
+.btn-add-highlight {
+  padding: 7px 11px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.btn-add-highlight:disabled { opacity: 0.45; cursor: not-allowed; }
+.pdf-original-note { padding: 0 14px 10px; color: var(--text-muted); font-size: 0.68rem; }
+
+.highlights-panel-header { position: sticky; top: 0; background: var(--bg-surface); z-index: 1; }
+.highlights-panel-header h3 { font-size: 0.9rem; font-weight: 600; }
+.highlights-panel #highlights-container { max-height: min(72vh, 820px); overflow: auto; padding: 12px; }
+.highlights-panel .location-group { margin-bottom: 12px; }
+.highlights-panel .location-header { margin: 4px 0 8px; }
+.highlights-panel .highlight-card { padding: 10px; gap: 9px; cursor: pointer; }
+.highlights-panel .card-text { font-size: 0.8rem; }
+.highlights-panel .card-meta { gap: 6px; }
+.card-jump {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card-actions { display: flex; gap: 5px; margin-top: 9px; }
+.card-action {
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.card-action:hover { border-color: var(--border-focus); color: var(--text-primary); }
+.card-action.delete:hover { border-color: var(--error); color: var(--error); }
+
+.edit-highlight-dialog {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+}
+.edit-highlight-dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.edit-highlight-dialog form { display: grid; gap: 10px; }
+.edit-highlight-dialog h2 { margin-bottom: 4px; font-size: 1rem; }
+.edit-highlight-dialog label { color: var(--text-secondary); font-size: 0.8rem; }
+.edit-highlight-dialog textarea,
+.edit-highlight-dialog select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
 .filter-group {
   display: flex;
   align-items: center;
@@ -673,4 +879,8 @@ body {
   .btn-download { width: 100%; justify-content: center; }
   .results-toolbar { gap: var(--space-2); }
   .filters-bar { gap: 12px; }
+  .pdf-workspace { grid-template-columns: minmax(0, 1fr); }
+  .pdf-viewer-panel { position: static; }
+  .pdf-viewer { min-height: 300px; height: 55vh; padding: 8px; }
+  .highlights-panel #highlights-container { max-height: 55vh; }
 }
