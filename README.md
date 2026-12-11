@@ -20,6 +20,7 @@ I read most books in softcopy — PDFs, ebooks, DOCX — and I highlight heavily
 | Markdown, PDF, and DOCX export | ✅ |
 | Anki flashcard and Notion-flavored Markdown export | ✅ |
 | Web UI (FastAPI + Vanilla JS) with interactive filtering | ✅ |
+| Toggleable PDF viewer with add, edit, remove, and jump-to-highlight controls | ✅ |
 | AI thematic clustering & summarization via Gemini | ✅ |
 | CLI (`extract <file> --export md,anki`) | ✅ |
 
@@ -104,6 +105,7 @@ For DOCX files, `color` is a color name string (e.g. `"yellow"`, `"cyan"`) and `
 ## Known Limitations
 
 - **Scanned PDFs**: Pages with no text layer are detected and skipped with a warning. OCR is not performed.
+- **PDF viewer edits**: Added and edited annotations are reflected in the highlights list and exports; the uploaded source PDF itself is not modified.
 - **DOCX comments**: Comment threading is not yet extracted (noted as future work). Only the highlight text and color are captured.
 - **Complex DOCX formatting**: Heavily formatted documents (e.g. tables, text boxes) may not yield highlights from non-paragraph content.
 
